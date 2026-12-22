@@ -1,7 +1,5 @@
 name: Second Workflow
-on: 
-    push:
-    workflow_dispatch:
+on: workflow_dispatch
 jobs:
   hello-job:
     runs-on: ubuntu-latest
@@ -14,3 +12,24 @@ jobs:
     steps:
       - name: "bye"
         run: echo "Bye bye see you next time"
+
+
+
+# When we want to run the job directly when we push we use on: push
+
+#name: Second Workflow
+#on: 
+#    push:
+#    workflow_dispatch:
+#jobs:
+#  hello-job:
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: "Welcome"
+#        run: echo "Welcome to the code step by step"
+#
+#  bye-job:
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: "bye"
+#        run: echo "Bye bye see you next time"
