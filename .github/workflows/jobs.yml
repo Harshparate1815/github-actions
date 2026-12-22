@@ -1,3 +1,5 @@
+# In this file we came to know about jobs like sequential jobs and parallel jobs. In sequential jobs we can use needs keyword to run the jobs in sequence. In parallel jobs we can run the jobs in parallel without using needs keyword.
+
 name: Jobs Test 
 on: push
 jobs:
@@ -16,11 +18,11 @@ jobs:
       - name: get-repo-code
         uses: actions/checkout@v4
 
-      - name: validate html file
-        run: test -f index.html
+      - name: validate js file
+        run: test -f script.js
 
   validate-code:
-  #needs: [validate-html, validate-js]
+  needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-code
